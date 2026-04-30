@@ -17,18 +17,20 @@ if (!apiKey) {
 }
 
 // TODO: 将 url 改为团队已连接 Git 集成的仓库；startingRef 为分支或 tag
-const REPO_URL = "https://gitee.com/small-beacon/bmad-h5";
+const REPO_URL = "https://github.com/1521960/cursor-sdk-example";
 
 await using agent = await Agent.create({
   apiKey,
   model: { id: "composer-2" },
   cloud: {
-    repos: [{ url: REPO_URL, startingRef: "master" }],
+    repos: [{ url: REPO_URL, startingRef: "main" }],
     autoCreatePR: false,
   },
 });
 
-const run = await agent.send("请用一句话说明该仓库的主要用途。");
+const run = await agent.send(
+  "在代码库中将cloud-run.example里的模型换成Cursor Auto模型",
+);
 const result = await run.wait();
 console.log("status:", result.status);
 console.log(result.result ?? "(无结果)");
