@@ -21,7 +21,7 @@ const REPO_URL = "https://github.com/1521960/cursor-sdk-example";
 
 await using agent = await Agent.create({
   apiKey,
-  model: { id: "composer-2" },
+  // 不指定 model 即使用 Cursor Auto（云端由服务端自动选模型）
   cloud: {
     repos: [{ url: REPO_URL, startingRef: "main" }],
     autoCreatePR: false,
