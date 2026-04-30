@@ -1,0 +1,24 @@
+{
+  "name": "cursor-sdk-example",
+  "private": true,
+  "description": "Cursor @cursor/sdk 示例。Windows 若 npm install 因 sqlite3 原生编译失败，请安装 Visual Studio「使用 C++ 的桌面开发」或使用 WSL；仅需类型检查可 npm install --ignore-scripts",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "local": "tsx src/local-run.ts",
+    "prompt": "tsx src/one-shot-prompt.ts",
+    "cloud": "tsx src/cloud-run.example.ts",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
